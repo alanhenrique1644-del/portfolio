@@ -1,0 +1,146 @@
+.pf-skills-reveal {
+  position: relative;
+  z-index: 1;
+}
+
+.pf-skills-chroma .chroma-grid-inner {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pf-skills-chroma .chroma-card {
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 16px 12px;
+  border: 1px solid #fff;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+  transition: none;
+}
+
+.pf-skills-chroma .chroma-card:hover {
+  filter: none;
+}
+
+.pf-skills-chroma .chroma-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.pf-skills-chroma .chroma-media {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.pf-skills-chroma .chroma-media img {
+  object-fit: contain;
+}
+
+.pf-skills-chroma .chroma-mono {
+  filter: grayscale(1);
+}
+
+/* These three source SVGs have black artwork. */
+.pf-skills-chroma .chroma-card:nth-child(5) img,
+.pf-skills-chroma .chroma-card:nth-child(9) img,
+.pf-skills-chroma .chroma-card:nth-child(10) img {
+  filter: invert(1);
+}
+
+.pf-skills-chroma .chroma-info {
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+}
+
+.pf-skills-chroma .chroma-title {
+  max-width: 100%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pf-skills-chroma .chroma-subtitle {
+  max-width: 17ch;
+  color: #c6c0ca;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.pf-skills-chroma .chroma-wash,
+.pf-skills-chroma .chroma-media-rim,
+.pf-skills-chroma .chroma-card-rim,
+.pf-skills-chroma .chroma-card-glow {
+  display: none;
+}
+
+.pf-skills-chroma .chroma-card:focus-visible .chroma-color {
+  opacity: 1;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+@media (max-width: 1100px) {
+  .pf-skills-chroma .chroma-grid-inner {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pf-skills-chroma .chroma-grid-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pf-skills-chroma .chroma-card {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .pf-skills-chroma .chroma-media {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pf-skills-chroma .chroma-info {
+    gap: 4px;
+  }
+
+  .pf-skills-chroma .chroma-title {
+    font-size: 13px;
+  }
+
+  .pf-skills-chroma .chroma-subtitle {
+    font-size: 11px;
+  }
+}
+
+@media (hover: none) {
+  .pf-skills-chroma .chroma-color {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .pf-skills-chroma .chroma-card:focus .chroma-color {
+    opacity: 1;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-skills-chroma .chroma-color {
+    transition: none;
+  }
+}
