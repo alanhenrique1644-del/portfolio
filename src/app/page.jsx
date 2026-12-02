@@ -1,14 +1,16 @@
 'use client';
 
+import Link from 'next/link';
+import { FEATURED_PROJECTS } from '@/lib/projects';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import HoloCard from './HoloCard';
 import Badge from './Badge';
 import Skills from './Skills';
 import SkillsBackground from './SkillsBackground';
 import ScrollReveal from './ScrollReveal';
-import SpotlightCard from './SpotlightCard';
+import ProjectCard from '@/components/ProjectCard';
 import HexagonalVaultBackground from './HexagonalVaultBackground';
-import { CardHeader, CardTitle, CardDescription } from './Card';
+
 import './portfolio.css';
 
 // Substitua pelos endereços completos dos seus perfis.
@@ -26,13 +28,6 @@ const VISUAL = {
   fadeInMs: 2000,        // duração da entrada de cada elemento
 };
 
-
-// Altere os títulos, descrições, imagens e links dos projetos aqui.
-const PROJECTS = [
-  { title: 'ManutControl', slug: 'manutcontrol', image: '/project-manutcontrol.svg', category: 'Dashboard', description: 'An interface for organizing maintenance orders, equipment and daily activities.', tags: ['Next.js', 'Tailwind CSS'] },
-  { title: 'Turno', slug: 'turno', image: '/project-turno.svg', category: 'Web application', description: 'A task organizer focused on clear reading, simple actions and a comfortable night theme.', tags: ['React', 'JavaScript'] },
-  { title: 'Portfolio', slug: 'portfolio', image: '/project-portfolio.svg', category: 'Personal website', description: 'My space on the web: interactive interfaces, motion and a little personality.', tags: ['Next.js', 'Three.js'] },
-];
 
 function Icon({ name, size = 22 }) {
   const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
@@ -61,7 +56,10 @@ export default function Home() {
     setPhase('ready');
   };
   useEffect(() => {
-    // A introdução foi solicitada explicitamente, inclusive com movimento reduzido ativo.
+    if (window.location.hash) {
+      setPhase('ready');
+      return;
+    }
     const typeMs = VISUAL.typingMs;
     let n = 1;
     const typing = window.setInterval(() => {
@@ -104,13 +102,9 @@ export default function Home() {
       </ScrollReveal>
       <ScrollReveal id="projects">
         <HexagonalVaultBackground />
-        <div className="pf-section-heading pf-section-item"><span className="pf-section-index">SELECTED WORK / 02</span><h2>Projects<span>.</span></h2><p>A selection of things I’m building for the web.</p></div>
+        <div className="pf-section-heading pf-section-item pf-projects-heading"><div><h2>Projects<span>.</span></h2></div><Link className="pf-view-all" href="/projects">Ver todos</Link></div>
         <div className="pf-projects-grid">
-          {PROJECTS.map((project, index) => <a className="pf-project-link pf-section-item" style={{ '--item-delay': `${220 + index * 150}ms` }} key={project.slug} href={`/projects/${project.slug}`} aria-label={`View ${project.title}`}>
-            <SpotlightCard className="pf-project-card"><div className="pf-project-image"><img src={project.image} alt={`Concept illustration for ${project.title}`} /><span className="pf-project-open" aria-hidden="true">↗</span></div>
-              <CardHeader className="pf-project-copy"><span className="pf-project-category">{project.category}</span><CardTitle>{project.title}</CardTitle><CardDescription>{project.description}</CardDescription><div className="pf-project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></CardHeader>
-            </SpotlightCard>
-          </a>)}
+          {FEATURED_PROJECTS.map((project, index) => <div className="pf-section-item" style={{ '--item-delay': `${220 + index * 150}ms` }} key={project.slug}><ProjectCard project={project} /></div>)}
         </div>
       </ScrollReveal>
       <ScrollReveal id="about" onReveal={showBadge}>

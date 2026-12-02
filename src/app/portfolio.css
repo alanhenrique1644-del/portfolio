@@ -96,3 +96,5 @@ html{scroll-behavior:smooth}
 .pf-about-badge,.pf-badge-stage{overflow:visible}
 .pf-about-badge{z-index:3}
 .pf-badge-hint{position:relative;pointer-events:none}
+
+.pf-projects-heading{display:flex;justify-content:space-between;align-items:baseline;gap:22px;position:relative;z-index:1}.pf-view-all{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;color:#f2c1cd;font-size:15px;text-decoration:underline;text-underline-offset:6px}.pf-view-all:hover{color:#fff}.pf-view-all:focus-visible{outline:2px solid #f48ca8;outline-offset:5px}@media(max-width:430px){.pf-projects-heading{gap:16px}.pf-view-all{font-size:14px}}
